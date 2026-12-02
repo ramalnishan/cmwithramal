@@ -354,7 +354,7 @@ export default function Hero() {
             {/* Primary & Secondary CTAs */}
             <div className="mt-5 flex w-full flex-col gap-2.5 sm:mt-6 sm:w-auto sm:flex-row sm:gap-3">
               <Link
-                href="/courses"
+                href="/classes"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary-dark sm:px-6 sm:py-3 sm:text-base"
               >
                 Explore 2026/27 Classes

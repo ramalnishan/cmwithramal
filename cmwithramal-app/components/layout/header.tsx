@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Syllabus", href: "/courses" },
+  { label: "Classes", href: "/classes" },
   { label: "Math Lab", href: "/math-lab" },
   { label: "Past Papers", href: "/past-papers" },
   { label: "About Ramal", href: "/about" },
