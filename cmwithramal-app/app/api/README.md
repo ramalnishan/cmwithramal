@@ -1,0 +1,1 @@
+Use only for API endpoints
