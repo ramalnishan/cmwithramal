@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ROUTES } from "../page-navigator";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -45,10 +46,10 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            href="/get-started"
+            href={ROUTES.student_portal}
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
           >
-            Join Class
+            Student Portal
           </Link>
         </nav>
 
@@ -89,11 +90,11 @@ export default function Header() {
             ))}
             <li>
               <Link
-                href="/get-started"
+                href={ROUTES.student_portal}
                 className="mt-2 block rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
                 onClick={() => setMenuOpen(false)}
               >
-                Join Class
+                Student Portal
               </Link>
             </li>
           </ul>
