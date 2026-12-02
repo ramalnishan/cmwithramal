@@ -1,7 +1,7 @@
 import Link from "next/link";
-import {cacheLife} from "next/cache";
+import { cacheLife } from "next/cache";
 
-async function getCurretYear() {
+async function getCurrentYear() {
   "use cache";
   cacheLife("max");
   return new Date().getFullYear();
@@ -9,32 +9,34 @@ async function getCurretYear() {
 
 const footerSections = [
   {
-    title: "Platform",
+    title: "Classes",
     links: [
-      { label: "Courses", href: "/courses" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Resources", href: "/resources" },
+      { label: "Pure Mathematics", href: "/courses#pure" },
+      { label: "Applied Mathematics", href: "/courses#applied" },
+      { label: "Math Lab", href: "/math-lab" },
     ],
   },
   {
-    title: "Company",
+    title: "Resources",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
+      { label: "Past Papers", href: "/past-papers" },
+      { label: "About Ramal", href: "/about" },
+      { label: "Study Notes", href: "/blog" },
     ],
   },
   {
     title: "Support",
     links: [
       { label: "Contact", href: "/contact" },
+      { label: "Class Timetable", href: "/courses#timetable" },
       { label: "FAQ", href: "/faq" },
-      { label: "Privacy Policy", href: "/privacy" },
     ],
   },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const year = await getCurrentYear();
+
   return (
     <footer className="border-t border-border bg-surface-alt">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -45,8 +47,8 @@ export default function Footer() {
               CMwithRamal
             </Link>
             <p className="mt-2 max-w-xs text-sm text-text-muted">
-              Learn community management the smart way. Practical skills, real
-              results.
+              Making G.C.E. A/L Pure &amp; Applied Combined Mathematics visual,
+              logical, and exam-ready.
             </p>
           </div>
 
@@ -71,7 +73,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-center text-xs text-text-muted">
-          &copy; {getCurretYear()} CMwithRamal. All rights reserved.
+          &copy; {year} CMwithRamal · Combined Mathematics Portal. All rights
+          reserved.
         </div>
       </div>
     </footer>

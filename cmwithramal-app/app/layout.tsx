@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CMwithRamal",
-  description: "Ramal's educational and marketing portal",
+  title: "CMwithRamal | G.C.E. A/L Combined Mathematics",
+  description:
+    "Master Pure & Applied Combined Mathematics with Ramal — interactive visual proofs, structured tutes, and past-paper clinics.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

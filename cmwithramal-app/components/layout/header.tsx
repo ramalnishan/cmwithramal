@@ -5,9 +5,10 @@ import Link from "next/link";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Courses", href: "/courses" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
+  { label: "Syllabus", href: "/courses" },
+  { label: "Math Lab", href: "/math-lab" },
+  { label: "Past Papers", href: "/past-papers" },
+  { label: "About Ramal", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -15,11 +16,21 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-surface/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="text-xl font-bold tracking-tight text-primary">
-          CMwithRamal
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-mono text-base font-bold text-white shadow-sm shadow-primary/30">
+            ∫
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-bold tracking-tight text-text">
+              CM<span className="text-primary">withRamal</span>
+            </span>
+            <span className="hidden text-[10px] font-medium tracking-wider text-text-muted uppercase sm:block">
+              Combined Mathematics
+            </span>
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -37,7 +48,7 @@ export default function Header() {
             href="/get-started"
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
           >
-            Get Started
+            Join Class
           </Link>
         </nav>
 
@@ -45,6 +56,7 @@ export default function Header() {
         <button
           type="button"
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
           className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:text-primary md:hidden"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
@@ -81,7 +93,7 @@ export default function Header() {
                 className="mt-2 block rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
                 onClick={() => setMenuOpen(false)}
               >
-                Get Started
+                Join Class
               </Link>
             </li>
           </ul>
