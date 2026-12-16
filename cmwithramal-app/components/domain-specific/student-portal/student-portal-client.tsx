@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { PortalSessionUser } from "@/lib/portal/session";
 import { formatSriLankaPhone } from "@/lib/portal/phone";
+import StudentMarksSection from "./student-marks-section";
 
 type StudentRole = "internal" | "external";
 type ExternalMode = "register" | "login";
@@ -355,6 +356,9 @@ export default function StudentPortalClient({
             </>
           )}
         </div>
+
+        {/* Live Paper Marks & Class Benchmarks for Enrolled Students */}
+        {isInternal && <StudentMarksSection />}
       </div>
     );
   }

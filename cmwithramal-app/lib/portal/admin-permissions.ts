@@ -9,6 +9,9 @@ export const ADMIN_PERMISSIONS = [
   "students:promote",
   "students:delete",
   "sms:send_credentials",
+  "marks:read",
+  "marks:write",
+  "marks:delete",
 ] as const;
 
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
@@ -17,7 +20,7 @@ export interface PermissionMeta {
   key: AdminPermission;
   label: string;
   description: string;
-  category: "Read" | "Student Lifecycle" | "Security" | "Messaging";
+  category: "Read" | "Student Lifecycle" | "Security" | "Messaging" | "Exams & Marks";
 }
 
 export const PERMISSION_CATALOG: PermissionMeta[] = [
@@ -69,6 +72,24 @@ export const PERMISSION_CATALOG: PermissionMeta[] = [
     description: "Deliver login credentials through Text.lk SMS",
     category: "Messaging",
   },
+  {
+    key: "marks:read",
+    label: "View Marks & Analytics",
+    description: "View student paper marks and class center analytics",
+    category: "Exams & Marks",
+  },
+  {
+    key: "marks:write",
+    label: "Add / Update Paper Marks",
+    description: "Enter or update student marks for papers",
+    category: "Exams & Marks",
+  },
+  {
+    key: "marks:delete",
+    label: "Delete Paper Marks",
+    description: "Remove recorded paper mark entries",
+    category: "Exams & Marks",
+  },
 ];
 
 export interface PolicyPreset {
@@ -82,24 +103,31 @@ export const POLICY_PRESETS: PolicyPreset[] = [
   {
     id: "viewer",
     name: "Read-Only Viewer",
-    description: "Can only view student lists; cannot create or modify accounts.",
-    permissions: ["students:read"],
+    description: "Can view student lists & marks analytics only.",
+    permissions: ["students:read", "marks:read"],
   },
   {
     id: "coordinator",
     name: "Front-Desk Coordinator",
-    description: "View, register new students, enroll external leads, and send SMS.",
+    description: "View, register students, enroll leads, send SMS, and read marks.",
     permissions: [
       "students:read",
       "students:create",
       "students:promote",
       "sms:send_credentials",
+      "marks:read",
     ],
   },
   {
+    id: "marking_team",
+    name: "Paper Marking Assistant",
+    description: "View students and enter/update paper marks & analytics.",
+    permissions: ["students:read", "marks:read", "marks:write"],
+  },
+  {
     id: "manager",
-    name: "Full Student Manager",
-    description: "All student permissions (cannot manage admins or view audit logs).",
+    name: "Full Student & Marks Manager",
+    description: "All student & marks permissions (cannot manage admins or audit logs).",
     permissions: [...ADMIN_PERMISSIONS],
   },
 ];

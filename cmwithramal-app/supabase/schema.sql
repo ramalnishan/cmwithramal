@@ -405,8 +405,57 @@ grant execute on function public.admin_create_internal_student(text, text, text,
 revoke all on function public.admin_reset_internal_student_password(uuid, text) from public;
 grant execute on function public.admin_reset_internal_student_password(uuid, text) to service_role;
 
+-- ============================================================================
+-- 10. Papers & Student Marks (Marks Entry, Analytics & Student Scorecards)
+-- ============================================================================
+create table if not exists public.papers (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  batch text not null default '2026 A/L',
+  max_marks numeric(6,2) not null default 100 check (max_marks > 0),
+  paper_date date,
+  created_by uuid references public.admin_users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint papers_title_batch_unique unique (title, batch)
+);
+
+create index if not exists idx_papers_batch
+  on public.papers (batch);
+
+drop trigger if exists trg_papers_updated_at on public.papers;
+create trigger trg_papers_updated_at
+  before update on public.papers
+  for each row execute function public.set_updated_at();
+
+create table if not exists public.student_paper_marks (
+  id uuid primary key default gen_random_uuid(),
+  paper_id uuid not null references public.papers(id) on delete cascade,
+  student_id uuid not null references public.internal_students(id) on delete cascade,
+  marks numeric(6,2) not null check (marks >= 0),
+  remarks text,
+  updated_by uuid references public.admin_users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint student_paper_marks_unique unique (paper_id, student_id)
+);
+
+create index if not exists idx_student_paper_marks_paper
+  on public.student_paper_marks (paper_id);
+
+create index if not exists idx_student_paper_marks_student
+  on public.student_paper_marks (student_id);
+
+drop trigger if exists trg_student_paper_marks_updated_at on public.student_paper_marks;
+create trigger trg_student_paper_marks_updated_at
+  before update on public.student_paper_marks
+  for each row execute function public.set_updated_at();
+
+alter table public.papers enable row level security;
+alter table public.student_paper_marks enable row level security;
+
 -- ----------------------------------------------------------------------------
--- 10. Initial Seed Queries (Run manually in Supabase SQL Editor)
+-- 11. Initial Seed Queries (Run manually in Supabase SQL Editor)
 -- ----------------------------------------------------------------------------
 -- 1) Create your Super Admin account (you can add more admins inside /admin):
 -- insert into public.admin_users (username, password_hash, full_name, role, permissions)

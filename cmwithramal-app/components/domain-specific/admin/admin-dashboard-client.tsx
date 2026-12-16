@@ -9,6 +9,7 @@ import { formatSriLankaPhone } from "@/lib/portal/phone";
 import AdminLoginCard from "./admin-login-card";
 import AdminRbacPanel from "./admin-rbac-panel";
 import ActivityLogPanel from "./activity-log-panel";
+import MarksAnalyticsPanel from "./marks-analytics-panel";
 import {
   CreateOrPromoteModal,
   EditStudentModal,
@@ -22,7 +23,7 @@ import {
   type InternalStudentItem,
 } from "./types";
 
-type AdminTab = "enrolled" | "external" | "rbac" | "activity";
+type AdminTab = "enrolled" | "external" | "marks" | "rbac" | "activity";
 
 interface AdminDashboardClientProps {
   initialAdmin: AdminUserProfile | null;
@@ -323,6 +324,9 @@ export default function AdminDashboardClient({
   const canPromote = hasAdminPermission(admin, "students:promote");
   const canDelete = hasAdminPermission(admin, "students:delete");
   const canSendSms = hasAdminPermission(admin, "sms:send_credentials");
+  const canReadMarks = hasAdminPermission(admin, "marks:read");
+  const canWriteMarks = hasAdminPermission(admin, "marks:write");
+  const canDeleteMarks = hasAdminPermission(admin, "marks:delete");
 
   const activeEnrolledCount = internalStudents.filter((s) => s.is_active).length;
   const verifiedExternalCount = externalStudents.filter(
@@ -469,6 +473,19 @@ export default function AdminDashboardClient({
         >
           External Students ({externalStudents.length})
         </button>
+        {(canReadMarks || canWriteMarks) && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("marks")}
+            className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              activeTab === "marks"
+                ? "bg-primary text-white"
+                : "bg-surface-alt text-text-muted hover:text-text"
+            }`}
+          >
+            Marks &amp; Analytics
+          </button>
+        )}
         {isSuperAdmin && (
           <>
             <button
@@ -731,7 +748,20 @@ export default function AdminDashboardClient({
       )}
 
       {/* =================================================================
-          TAB 3: SUPER ADMIN — ADMINS & IAM PERMISSIONS
+          TAB 3: PAPER MARKS & ANALYTICS
+         ================================================================= */}
+      {activeTab === "marks" && (canReadMarks || canWriteMarks) && (
+        <MarksAnalyticsPanel
+          students={internalStudents}
+          canWrite={canWriteMarks}
+          canDelete={canDeleteMarks}
+          onNotify={notify}
+          onRefreshAudit={loadSuperAdminData}
+        />
+      )}
+
+      {/* =================================================================
+          TAB 4: SUPER ADMIN — ADMINS & IAM PERMISSIONS
          ================================================================= */}
       {activeTab === "rbac" && isSuperAdmin && (
         <AdminRbacPanel
