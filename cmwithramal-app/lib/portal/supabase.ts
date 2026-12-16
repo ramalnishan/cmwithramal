@@ -130,3 +130,20 @@ export async function supabaseUpsert<T>(
 
   return (await res.json()) as T[];
 }
+
+export async function supabaseDelete(
+  table: string,
+  filterQuery: string
+): Promise<void> {
+  const { url, serviceKey } = getSupabaseConfig();
+  const res = await fetch(`${url}/rest/v1/${table}?${filterQuery}`, {
+    method: "DELETE",
+    headers: buildHeaders(serviceKey),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Supabase delete (${table}) failed: ${res.status} ${text}`);
+  }
+}

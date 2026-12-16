@@ -5,6 +5,7 @@ export const ROUTES = {
   timetable: '/timetable',
   classes: '/classes',
   student_portal: '/student-portal',
+  admin: '/admin',
 } as const satisfies Record<string, `/${string}`>;
 
 export type RouteKey = keyof typeof ROUTES;
